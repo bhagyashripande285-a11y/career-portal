@@ -1,0 +1,131 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}SkillSearch | Find Jobs{% endblock %}
+
+{% block content %}
+<div class="bg-primary text-white py-10">
+    <div class="max-w-7xl mx-auto px-4">
+        <h1 class="text-3xl font-bold mb-2">Find Your Dream Job</h1>
+        <p class="text-blue-100">Explore thousands of job opportunities from top companies</p>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Search Box -->
+    <div class="bg-white rounded-lg shadow-md p-4 mb-6">
+        <form method="GET" class="flex flex-wrap gap-3">
+            <div class="flex-1 min-w-[200px]">
+                <div class="relative">
+                    <span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                    <input type="text" name="q" value="{{ search_query }}" 
+                        placeholder="Search jobs, skills, company..." 
+                        class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-lg">
+                </div>
+            </div>
+            <div class="w-[180px]">
+                <select name="location" class="w-full px-4 py-3 border border-slate-200 rounded-lg">
+                    <option value="">All Locations</option>
+                    {% for location in locations %}
+                    <option value="{{ location }}" {% if location_filter == location %}selected{% endif %}>{{ location }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="w-[150px]">
+                <select name="job_type" class="w-full px-4 py-3 border border-slate-200 rounded-lg">
+                    <option value="">Job Type</option>
+                    {% for value, label in job_types %}
+                    <option value="{{ value }}" {% if job_type_filter == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary px-6 py-3">
+                Search
+            </button>
+        </form>
+    </div>
+    
+    <!-- Results -->
+    <div class="mb-4">
+        <p class="text-slate-600">
+            {% if jobs %}
+                Showing {{ jobs.count }} jobs
+                {% if search_query %} for "{{ search_query }}"{% endif %}
+            {% else %}
+                No jobs found
+            {% endif %}
+        </p>
+    </div>
+    
+    <!-- Jobs List -->
+    {% if jobs %}
+    <div class="space-y-4">
+        {% for job in jobs %}
+        <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+            <div class="flex items-start gap-4">
+                <!-- Company Logo -->
+                <div class="flex-shrink-0">
+                    {% if job.company_logo %}
+                    <img src="{{ job.company_logo.url }}" alt="{{ job.company }}" class="w-14 h-14 rounded-lg object-cover">
+                    {% else %}
+                    <div class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <span class="material-icons text-blue-600">business</span>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Job Info -->
+                <div class="flex-1">
+                    <h3 class="text-lg font-bold text-slate-900">{{ job.title }}</h3>
+                    <p class="text-slate-600">{{ job.company }}</p>
+                    
+                    <div class="flex flex-wrap gap-3 mt-2">
+                        <span class="flex items-center gap-1 text-sm text-slate-500">
+                            <span class="material-icons text-sm">location_on</span>
+                            {{ job.location }}
+                        </span>
+                        <span class="flex items-center gap-1 text-sm text-slate-500">
+                            <span class="material-icons text-sm">work</span>
+                            {{ job.get_job_type_display }}
+                        </span>
+                        <span class="flex items-center gap-1 text-sm text-slate-500">
+                            <span class="material-icons text-sm">trending_up</span>
+                            {{ job.get_experience_level_display }}
+                        </span>
+                    </div>
+                    
+                    {% if job.salary_min or job.salary_max %}
+                    <div class="flex items-center gap-1 mt-2 text-emerald-600 font-medium">
+                        <span class="material-icons text-sm">payments</span>
+                        {{ job.get_salary_display }}
+                    </div>
+                    {% endif %}
+                    
+                    {% if job.required_skills %}
+                    <div class="flex flex-wrap gap-2 mt-3">
+                        {% for skill in job.get_skills_list|slice:":4" %}
+                        <span class="px-2 py-1 bg-blue-50 text-blue-600 text-xs rounded">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Action -->
+                <div class="flex flex-col items-end gap-2">
+                    <span class="text-xs text-slate-400">{{ job.posted_date|timesince }} ago</span>
+                    <a href="{% url 'job_detail' job.id %}" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-16 bg-white rounded-lg">
+        <span class="material-icons text-5xl text-slate-300">work_off</span>
+        <h3 class="text-xl font-semibold text-slate-900 mt-4">No jobs found</h3>
+        <p class="text-slate-600 mt-2">Try adjusting your search criteria</p>
+        <a href="{% url 'jobs' %}" class="btn btn-primary mt-4">Clear Filters</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SkillSearch{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <a href="{% url 'home' %}" class="navbar-brand">SkillSearch</a>
+
+        <div class="navbar-links hidden md:flex">
+            <a href="{% url 'internships' %}" class="navbar-link">Internships</a>
+            <a href="{% url 'jobs' %}" class="navbar-link">Jobs</a>
+        </div>
+
+        <div>
+            {% if request.user.is_authenticated %}
+                <span class="mr-3">Hi, {{ request.user.username }}</span>
+                <a href="{% url 'logout' %}" class="btn btn-secondary">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="navbar-link mr-3">Login</a>
+                <a href="{% url 'signup' %}" class="btn btn-primary">Get Started</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<div class="container p-6">
+    {% block content %}{% endblock %}
+</div>
+
+<script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

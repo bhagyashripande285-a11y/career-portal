@@ -1,0 +1,165 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}{{ job.title }} at {{ job.company }} - SkillSearch{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Back Link -->
+    <a href="{% url 'jobs' %}" class="inline-flex items-center gap-1 text-blue-600 hover:underline mb-6">
+        <span class="material-icons">arrow_back</span>
+        Back to Jobs
+    </a>
+    
+    <div class="grid lg:grid-cols-3 gap-8">
+        <!-- Main Content -->
+        <div class="lg:col-span-2">
+            <!-- Job Header -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <div class="flex items-start gap-4">
+                    {% if job.company_logo %}
+                    <img src="{{ job.company_logo.url }}" alt="{{ job.company }}" class="w-16 h-16 rounded-lg object-cover">
+                    {% else %}
+                    <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <span class="material-icons text-blue-600 text-2xl">business</span>
+                    </div>
+                    {% endif %}
+                    <div class="flex-1">
+                        <h1 class="text-2xl font-bold text-slate-900">{{ job.title }}</h1>
+                        <p class="text-lg text-slate-600">{{ job.company }}</p>
+                        
+                        <div class="flex flex-wrap gap-3 mt-2">
+                            <span class="flex items-center gap-1 text-sm text-slate-500">
+                                <span class="material-icons text-sm">location_on</span>
+                                {{ job.location }}
+                            </span>
+                            <span class="flex items-center gap-1 text-sm text-slate-500">
+                                <span class="material-icons text-sm">work</span>
+                                {{ job.get_job_type_display }}
+                            </span>
+                            <span class="flex items-center gap-1 text-sm text-slate-500">
+                                <span class="material-icons text-sm">trending_up</span>
+                                {{ job.get_experience_level_display }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                {% if job.salary_min or job.salary_max %}
+                <div class="mt-4 p-4 bg-emerald-50 rounded-lg">
+                    <span class="text-emerald-700 font-semibold">
+                        <span class="material-icons align-middle">payments</span>
+                        Salary: {{ job.get_salary_display }}
+                    </span>
+                </div>
+                {% endif %}
+                
+                <div class="flex gap-3 mt-4">
+                    {% if job.application_url %}
+                    <a href="{{ job.application_url }}" target="_blank" class="btn btn-primary">
+                        <span class="material-icons mr-1">send</span>
+                        Apply Now
+                    </a>
+                    {% elif job.application_email %}
+                    <a href="mailto:{{ job.application_email }}" class="btn btn-primary">
+                        <span class="material-icons mr-1">email</span>
+                        Apply via Email
+                    </a>
+                    {% else %}
+                    <button class="btn btn-primary">
+                        <span class="material-icons mr-1">send</span>
+                        Apply Now
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Job Description -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-xl font-bold text-slate-900 mb-4">Job Description</h2>
+                <div class="text-slate-700 whitespace-pre-line">{{ job.description }}</div>
+            </div>
+            
+            {% if job.requirements %}
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-xl font-bold text-slate-900 mb-4">Requirements</h2>
+                <div class="text-slate-700 whitespace-pre-line">{{ job.requirements }}</div>
+            </div>
+            {% endif %}
+            
+            {% if job.responsibilities %}
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-xl font-bold text-slate-900 mb-4">Responsibilities</h2>
+                <div class="text-slate-700 whitespace-pre-line">{{ job.responsibilities }}</div>
+            </div>
+            {% endif %}
+            
+            {% if job.required_skills %}
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-xl font-bold text-slate-900 mb-4">Required Skills</h2>
+                <div class="flex flex-wrap gap-2">
+                    {% for skill in job.get_skills_list %}
+                    <span class="px-3 py-1 bg-blue-50 text-blue-600 rounded-full">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if job.benefits %}
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-bold text-slate-900 mb-4">Benefits</h2>
+                <div class="text-slate-700 whitespace-pre-line">{{ job.benefits }}</div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="lg:col-span-1">
+            <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
+                <h3 class="font-bold text-slate-900 mb-4">Company Info</h3>
+                
+                {% if job.company_website %}
+                <a href="{{ job.company_website }}" target="_blank" class="text-blue-600 hover:underline flex items-center gap-1 mb-3">
+                    <span class="material-icons text-sm">language</span>
+                    Visit Website
+                </a>
+                {% endif %}
+                
+                <div class="space-y-2 text-sm text-slate-600">
+                    <p>Posted: {{ job.posted_date|timesince }} ago</p>
+                    {% if job.application_deadline %}
+                    <p class="text-red-600">Deadline: {{ job.application_deadline }}</p>
+                    {% endif %}
+                    <p>Views: {{ job.views_count }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Related Jobs -->
+    {% if related_jobs %}
+    <div class="mt-12">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">Similar Jobs</h2>
+        <div class="space-y-4">
+            {% for related_job in related_jobs %}
+            <a href="{% url 'job_detail' related_job.id %}" class="block bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <span class="material-icons text-blue-600">business</span>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-slate-900">{{ related_job.title }}</h4>
+                        <p class="text-slate-600">{{ related_job.company }}</p>
+                        <div class="flex gap-3 mt-1 text-sm text-slate-500">
+                            <span>{{ related_job.location }}</span>
+                            <span>{{ related_job.get_job_type_display }}</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

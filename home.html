@@ -1,0 +1,194 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}SkillBridge | Skill-Based Internship & Job Portal{% endblock %}
+
+{% block content %}
+<section class="hero pt-20 pb-16 lg:pt-32 lg:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="hero-title">
+            Skill-Based Internship & <br class="hidden md:block"> <span class="text-primary">Job Recommendation</span> Portal
+        </h1>
+        <p class="hero-subtitle">
+            Unlock opportunities tailored precisely to your skillset. We match students and professionals with the right career moves using AI-driven skill mapping.
+        </p>
+        <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <a class="group relative overflow-hidden bg-white p-8 rounded-2xl border hover:border-primary transition-all hover:shadow-2xl hover:-translate-y-1" href="{% url 'internships' %}">
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-primary text-3xl">school</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Find Internships</h3>
+                    <p class="text-slate-500 mb-6">Kickstart your career with hands-on experience at top companies.</p>
+                    <span class="inline-flex items-center text-primary font-semibold">
+                        Get Started <span class="material-symbols-outlined ml-1">arrow_forward</span>
+                    </span>
+                </div>
+            </a>
+            <a class="group relative overflow-hidden bg-white p-8 rounded-2xl border hover:border-primary transition-all hover:shadow-2xl hover:-translate-y-1" href="{% url 'jobs' %}">
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-indigo-600 text-3xl">work</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Find Jobs</h3>
+                    <p class="text-slate-500 mb-6">Accelerate your professional growth with high-impact roles.</p>
+                    <span class="inline-flex items-center text-primary font-semibold">
+                        Explore Roles <span class="material-symbols-outlined ml-1">arrow_forward</span>
+                    </span>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 -z-10 w-full max-w-6xl h-full bg-blur-circle">
+        <div class="absolute top-1/4 left-0 w-72 h-72 bg-primary rounded-full"></div>
+        <div class="absolute bottom-1/4 right-0 w-72 h-72 bg-indigo-500 rounded-full"></div>
+    </div>
+</section>
+
+<section class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12">
+            <div>
+                <div class="flex justify-between items-end mb-8">
+                    <div>
+                        <h2 class="text-2xl font-bold">Recommended Internships</h2>
+                        <p class="text-slate-500 mt-1">Based on popular skill sets</p>
+                    </div>
+                    <a class="text-primary text-sm font-semibold" href="{% url 'internships' %}">View all</a>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white p-5 rounded-xl border flex items-start gap-4 hover:shadow-md transition-shadow cursor-pointer">
+                        <div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-slate-500">apartment</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-lg">UX Design Intern</h4>
+                            <p class="text-slate-600 text-sm">DesignStudio • San Francisco (Remote)</p>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="tag">Figma</span>
+                                <span class="tag">Prototyping</span>
+                            </div>
+                        </div>
+                        <span class="text-xs font-medium text-slate-400 mt-1">2d ago</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border flex items-start gap-4 hover:shadow-md transition-shadow cursor-pointer">
+                        <div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-slate-500">code</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-lg">Frontend Development Intern</h4>
+                            <p class="text-slate-600 text-sm">TechFlow • London, UK</p>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="tag">React</span>
+                                <span class="tag">Tailwind</span>
+                            </div>
+                        </div>
+                        <span class="text-xs font-medium text-slate-400 mt-1">5h ago</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border flex items-start gap-4 hover:shadow-md transition-shadow cursor-pointer">
+                        <div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-slate-500">data_thresholding</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-lg">Marketing Analytics Intern</h4>
+                            <p class="text-slate-600 text-sm">MarketScale • New York (Hybrid)</p>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="tag">SQL</span>
+                                <span class="tag">Excel</span>
+                            </div>
+                        </div>
+                        <span class="text-xs font-medium text-slate-400 mt-1">1d ago</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <div class="flex justify-between items-end mb-8">
+                    <div>
+                        <h2 class="text-2xl font-bold">Top Job Openings</h2>
+                        <p class="text-slate-500 mt-1">Fastest growing roles this week</p>
+                    </div>
+                    <a class="text-primary text-sm font-semibold" href="{% url 'jobs' %}">View all</a>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-white p-5 rounded-xl border flex items-center gap-4 hover:shadow-md transition-shadow group">
+                        <div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/10 transition-colors">
+                            <span class="material-symbols-outlined text-slate-500 group-hover:text-primary transition-colors">rocket_launch</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-lg truncate">Senior Product Manager</h4>
+                            <p class="text-slate-600 text-sm truncate">Innovate Corp • Austin, TX</p>
+                        </div>
+                        <button class="flex-shrink-0 bg-slate-100 hover:bg-primary hover:text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all">Apply</button>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border flex items-center gap-4 hover:shadow-md transition-shadow group">
+                        <div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/10 transition-colors">
+                            <span class="material-symbols-outlined text-slate-500 group-hover:text-primary transition-colors">security</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-lg truncate">Cybersecurity Analyst</h4>
+                            <p class="text-slate-600 text-sm truncate">SecureOps • Remote</p>
+                        </div>
+                        <button class="flex-shrink-0 bg-slate-100 hover:bg-primary hover:text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all">Apply</button>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border flex items-center gap-4 hover:shadow-md transition-shadow group">
+                        <div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center flex-shrink-0 group-hover:bg-primary/10 transition-colors">
+                            <span class="material-symbols-outlined text-slate-500 group-hover:text-primary transition-colors">storage</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-lg truncate">Backend Engineer (Go)</h4>
+                            <p class="text-slate-600 text-sm truncate">NextScale • Berlin (Hybrid)</p>
+                        </div>
+                        <button class="flex-shrink-0 bg-slate-100 hover:bg-primary hover:text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all">Apply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="cta-section">
+            <div class="relative z-10">
+                <h2 class="cta-title">Ready to jumpstart your career?</h2>
+                <p class="cta-subtitle">Join 10,000+ others who have found their dream opportunities using SkillBridge.</p>
+                <div class="cta-buttons">
+                    <a href="{% url 'signup' %}" class="cta-btn-primary">Create Free Profile</a>
+                    <a href="{% url 'jobs' %}" class="cta-btn-secondary">Browse All Roles</a>
+                </div>
+            </div>
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 bg-blur-circle"></div>
+            <div class="absolute bottom-0 left-0 w-48 h-48 bg-blue-400/20 rounded-full -ml-20 -mb-20 bg-blur-circle"></div>
+        </div>
+    </div>
+</section>
+
+<footer class="border-t py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-3xl">hub</span>
+                <span class="text-xl font-bold tracking-tight text-slate-900">SkillBridge</span>
+            </div>
+            <div class="flex gap-8 text-sm text-slate-500">
+                <a href="#">About Us</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="flex gap-4">
+                <a class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:text-primary" href="#">
+                    <span class="material-symbols-outlined text-xl">share</span>
+                </a>
+                <a class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:text-primary" href="#">
+                    <span class="material-symbols-outlined text-xl">alternate_email</span>
+                </a>
+            </div>
+        </div>
+        <div class="mt-8 pt-8 border-t text-center text-sm text-slate-400">
+            © 2024 SkillBridge Portal. All rights reserved.
+        </div>
+    </div>
+</footer>
+{% endblock content %}
